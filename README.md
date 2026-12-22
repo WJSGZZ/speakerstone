@@ -6,6 +6,8 @@
 
 36 块藏在草丛里的音箱。点编号看原图，点照片弹窗外的暗区就能回到图鉴。
 
+[立体图鉴](https://wjsgzz.github.io/speakerstone/studio.html) 里可以拖动旋转三种石头。点照片上的「看模型」会打开同类的代表模型，点「实拍对照」看刚才那块石头。
+
 点「全校」看校园轮廓，点分区看近处。底图取自 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)（ODbL），只画了校内已收录的部分地物。
 
 在 HTTPS 网页点开照片，选「去找它」并允许定位。蓝点是你，橙圈是石头，虚线只表示直线距离。位置只在浏览器里计算，停止寻找或关闭详情就结束定位。
