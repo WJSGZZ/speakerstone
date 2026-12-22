@@ -4,7 +4,7 @@
 
 [打开地图，去找讲解石 ↗](https://wjsgzz.github.io/speakerstone/)
 
-36 块藏在草丛里的音箱，有几块还混上了名字。打开 `index.html`，点编号看照片，找找谁叫「杜聿鸣」。
+36 块藏在草丛里的音箱。点编号看原图，点照片弹窗外的暗区就能回到图鉴。
 
 点「全校」看校园轮廓，点分区看近处。底图取自 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)（ODbL），只画了校内已收录的部分地物。
 
