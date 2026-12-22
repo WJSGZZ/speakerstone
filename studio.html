@@ -6,6 +6,28 @@
 @media(max-width:760px){.help{max-width:54%;text-align:left;bottom:9px}.tools{top:14px}.stage:has(canvas:active) .meta{opacity:.2}}@media(max-width:360px){.tools button{min-width:36px;padding:0 7px}.desc{font-size:12px}footer{font-size:10px}}html.embedded main>header{padding-right:84px}
 @media(max-width:760px){html.embedded main>header small{display:none}}
 @media(max-height:575px) and (orientation:landscape){main{min-height:0;padding-bottom:5px}header{font-size:20px;padding:12px 0}footer,.help,nav img{display:none}nav{padding-top:4px}nav button{height:36px;padding:0;font-size:14px}.meta h1{font-size:28px}.desc{display:none}.ctl{bottom:4px;flex-direction:row}}
+.inline main{width:100%;min-height:0;padding:0}
+.inline main>header,.inline footer{display:none}
+.inline canvas{touch-action:pan-y}
+.inline nav{display:flex;gap:10px;padding:10px 0 0}
+.inline nav button{height:76px;padding:0;font-size:18px}
+.inline nav img{display:block;width:74px;height:70px}
+.inline .meta,.inline .tools{top:6%}
+.inline .help{display:block}
+.inline .ctl{bottom:14px}
+@media(min-width:761px){.inline .desc{display:block}.inline .meta h1{font-size:clamp(40px,5vw,66px)}.inline .ctl{flex-direction:column}.inline .help{text-align:left}}
+@media(max-width:760px){
+ .inline nav{gap:6px;margin:0}
+ .inline nav button{height:74px;font-size:14px;padding-bottom:4px}
+ .inline nav img{height:50px;width:62px}
+ .inline .meta,.inline .tools{top:7px}
+ .inline .meta h1{font-size:30px;margin:0}
+ .inline #num{font-size:14px}
+ .inline .desc{display:none}
+ .inline .ctl{bottom:5px}
+ .inline .help{bottom:15px}
+ .inline .tools button{padding:0 9px}
+}
 </style>
 <main><header>Speaker Stone <small>立体图鉴</small></header>
 <div class="stage"><canvas aria-label="拖动旋转石头，双指或滚轮缩放"></canvas>
@@ -61,7 +83,10 @@ function titles(i){
  $('h1').textContent=data[i][0];$('.desc').textContent=data[i][2]
  ;[...nav.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))
 }
-const [asked,sample]=location.hash.slice(1).split('-').map(Number)
+const mode=location.hash.slice(1)
+const inline=mode==='inline'
+if(inline)document.documentElement.classList.add('inline')
+const [asked,sample]=mode.split('-').map(Number)
 const first=data[asked]?asked:0
 if(window!==parent)document.documentElement.classList.add('embedded')
 if(Number.isInteger(sample)&&sample>0&&sample<=36)data[first][1]=String(sample).padStart(2,'0')
@@ -137,20 +162,23 @@ function draw(thumb=false){
  const aspect=thumb?1:ratio,small=!thumb&&mobile
  let H=Math.max((width+.28)/(small?.84:.76)/aspect,(h+.44)/(small?.66:.83))/zoom
  if(thumb)H=Math.max(width,h)*1.25
- const shift=small?H*.058:0
+ const shift=small?H*(inline?.028:.058):0
  cam.left=-aspect*H*(.5+px);cam.right=aspect*H*(.5-px);cam.top=H*(.5+py)+shift;cam.bottom=H*(-.5+py)+shift
  cam.position.set(0,10*Math.sin(pitch),10*Math.cos(pitch));cam.lookAt(0,0,0);cam.updateProjectionMatrix()
  group.rotation.y=yaw
  plane.scale.set(width*1.83,width*1.75,1);plane.position.set(.08,-h/2-.012,-.07);plane.visible=pitch>0
  r.render(scene,cam)
 }
-function request(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw();if(spin&&!$('dialog').open){yaw+=.006;request()}})}
+let visible=true
+if(inline)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)request()}).observe(cv)
+function request(){if(visible&&!frame)frame=requestAnimationFrame(()=>{frame=0;draw();if(spin&&!$('dialog').open){yaw+=.006;request()}})}
 function reset(){px=py=0;zoom=1;yaw=[-.245,-.235,.40][id];pitch=[.16,.11,.21][id];rotate(false)}
 function select(i){titles(i);models.forEach((m,j)=>m.visible=i===j);mat.uniforms.kind.value=i;reset()}
 window.select=select;$('dialog').onclose=request
 function resize(){
  const w=cv.clientWidth,h=cv.clientHeight
    $('.help').textContent=matchMedia('(pointer:coarse),(max-width:760px)').matches?'拖动旋转　双指缩放与平移':'拖动旋转　滚轮缩放　Shift + 拖动平移'
+ if(inline)$('.help').textContent='左右拖动旋转　上下滑动浏览'
  mobile=matchMedia('(max-width:760px)').matches;ratio=w/h
  r.setPixelRatio(Math.min(2,devicePixelRatio));r.setSize(w,h,false);request()
 }
@@ -178,7 +206,7 @@ cv.onpointermove=e=>{
  else{let d=span();pts.set(e.pointerId,e);scale(span()/d);pan((e.x-prev.x)/2,(e.y-prev.y)/2)}
 }
 cv.onlostpointercapture=cv.onpointerup=cv.onpointercancel=e=>pts.delete(e.pointerId)
-cv.onwheel=e=>{e.preventDefault();scale(Math.exp(-e.deltaY*.0015),e.offsetX/cv.clientWidth-.5,e.offsetY/cv.clientHeight-.5)}
+cv.onwheel=e=>{if(inline)return;e.preventDefault();scale(Math.exp(-e.deltaY*.0015),e.offsetX/cv.clientWidth-.5,e.offsetY/cv.clientHeight-.5)}
 $('#plus').onclick=()=>scale(1.25);$('#minus').onclick=()=>scale(.8);$('#home').onclick=reset;$('#spin').onclick=()=>rotate(!spin)
 }
 try{setup()}catch(e){$('#error').hidden=false;window.select=titles;console.error(e)}

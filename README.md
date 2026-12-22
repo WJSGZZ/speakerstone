@@ -4,9 +4,9 @@
 
 [打开地图，去找讲解石 ↗](https://wjsgzz.github.io/speakerstone/)
 
-36 块藏在草丛里的音箱。点编号看原图，点照片弹窗外的暗区就能回到图鉴。
+首页可以转动三种石头的[立体模型](https://wjsgzz.github.io/speakerstone/studio.html)。往下滑是[分布地图](https://wjsgzz.github.io/speakerstone/#distribution)，再往下是 [36 块石头的照片](https://wjsgzz.github.io/speakerstone/#collection)。
 
-[立体图鉴](https://wjsgzz.github.io/speakerstone/studio.html) 里可以拖动旋转三种石头。点照片上的「看模型」会打开同类的代表模型，点「实拍对照」看刚才那块石头。
+点编号看原图，点「看模型」查看同类的代表模型。点照片弹窗外的暗区就能回到图鉴。
 
 点「全校」看校园轮廓，点分区看近处。底图取自 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)（ODbL），只画了校内已收录的部分地物。
 
